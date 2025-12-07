@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Editor - LinkPad{% endblock %}
+
+{% block content %}
+<div style="width: 100%; height: calc(100vh - 100px); display: flex; flex-direction: column;">
+    <form method="post" style="height: 100%; display: flex; flex-direction: column;">
+        {% csrf_token %}
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            {% render_field form.title style="background: transparent; border: none; font-size: 2rem; color: white;
+            font-weight: bold; width: 100%; outline: none;" placeholder="Note Title" %}
+            <div style="display: flex; gap: 1rem;">
+                <a href="{% url 'note-list' %}" class="btn" style="background: rgba(255,255,255,0.1);">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Note</button>
+            </div>
+        </div>
+
+        {% render_field form.content style="flex: 1; width: 100%; background: rgba(255,255,255,0.03); border: none;
+        border-radius: 1rem; padding: 2rem; color: #fff; line-height: 1.6; font-size: 1.1rem; resize: none; outline:
+        none;" placeholder="Start writing your note..." %}
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}Edit Link - LinkPad{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 2rem auto;">
+    <div class="glass-card">
+        <h2>Edit Link</h2>
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Title</label>
+                {% render_field form.title class="form-control" %}
+                {% if form.title.errors %}
+                <div style="color: #ef4444; font-size: 0.875rem;">{{ form.title.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.url.id_for_label }}">URL</label>
+                {% render_field form.url class="form-control" %}
+                {% if form.url.errors %}
+                <div style="color: #ef4444; font-size: 0.875rem;">{{ form.url.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.notes.id_for_label }}">Notes</label>
+                {% render_field form.notes class="form-control" rows="10" style="font-family: monospace; font-size:
+                1rem;" %}
+                {% if form.notes.errors %}
+                <div style="color: #ef4444; font-size: 0.875rem;">{{ form.notes.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{% url 'dashboard' %}" class="btn" style="background: rgba(255,255,255,0.1);">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
